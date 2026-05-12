@@ -1,26 +1,256 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #0f0b0a;
+  --bg-secondary: #1c1614;
+  --bg-tertiary: #292524;
+  --bg-card: rgba(28, 22, 20, 0.92);
+  --bg-card-hover: rgba(28, 22, 20, 0.98);
+  --bg-elevated: rgba(41, 37, 36, 0.8);
+  --text-primary: #f5f0eb;
+  --text-secondary: #a8a29e;
+  --text-muted: #78716c;
+  --accent: #d97706;
+  --accent-light: #f59e0b;
+  --accent-dark: #b45309;
+  --accent-glow: rgba(217, 119, 6, 0.35);
+  --accent-bg: rgba(217, 119, 6, 0.12);
+  --success: #10b981;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --info: #06b6d4;
+  --info-bg: rgba(6, 182, 212, 0.12);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(217, 119, 6, 0.25);
+  --glass-bg: rgba(255, 255, 255, 0.04);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="light"] {
+  --bg-primary: #faf6f1;
+  --bg-secondary: #fff7ed;
+  --bg-tertiary: #ffedd5;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-hover: rgba(255, 255, 255, 0.98);
+  --bg-elevated: rgba(255, 255, 255, 0.8);
+  --text-primary: #1c1614;
+  --text-secondary: #57534e;
+  --text-muted: #a8a29e;
+  --accent: #d97706;
+  --accent-light: #f59e0b;
+  --accent-dark: #92400e;
+  --accent-glow: rgba(217, 119, 6, 0.2);
+  --accent-bg: rgba(217, 119, 6, 0.08);
+  --success-bg: rgba(16, 185, 129, 0.08);
+  --danger-bg: rgba(239, 68, 68, 0.08);
+  --info-bg: rgba(6, 182, 212, 0.08);
+  --border: rgba(0, 0, 0, 0.08);
+  --border-accent: rgba(217, 119, 6, 0.2);
+  --glass-bg: rgba(0, 0, 0, 0.02);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at top left, rgba(217, 119, 6, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(180, 83, 9, 0.10), transparent 30%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  position: relative;
+}
+
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle at top left, rgba(217, 119, 6, 0.06), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(217, 119, 6, 0.04), transparent 30%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent-glow);
+  color: var(--text-primary);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 0.02em;
+  }
+  a {
+    color: inherit;
+  }
+}
+
+@layer components {
+  .card {
+    border-radius: 1.75rem;
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+    box-shadow: 0 20px 120px -40px rgba(15, 23, 42, 0.6);
+  }
+  .glass-panel {
+    border-radius: 1.75rem;
+    border: 1px solid var(--border);
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(20px);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+* {
+  scrollbar-color: var(--accent) var(--bg-secondary);
+  scrollbar-width: thin;
+}
+
+/* Page transition animation */
+.page-enter {
+  animation: pageFadeIn 0.4s ease-out;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger animation for cards */
+.stagger-enter {
+  animation: staggerFadeIn 0.5s ease-out both;
+}
+
+.stagger-enter:nth-child(1) { animation-delay: 0.05s; }
+.stagger-enter:nth-child(2) { animation-delay: 0.1s; }
+.stagger-enter:nth-child(3) { animation-delay: 0.15s; }
+.stagger-enter:nth-child(4) { animation-delay: 0.2s; }
+.stagger-enter:nth-child(5) { animation-delay: 0.25s; }
+.stagger-enter:nth-child(6) { animation-delay: 0.3s; }
+.stagger-enter:nth-child(7) { animation-delay: 0.35s; }
+.stagger-enter:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes staggerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading screen animations */
+@keyframes steamRise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-20px) scaleX(0.8);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-40px) scaleX(1.2);
+    opacity: 0;
+  }
+}
+
+.loading-steam {
+  animation: steamRise 1.8s ease-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(217, 119, 6, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(217, 119, 6, 0.6);
+  }
+}
+
+.loading-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Hover lift effect */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Scale on hover */
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+.hover-scale:hover {
+  transform: scale(1.03);
+}
+
+/* Shimmer effect for loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg,
+    var(--bg-tertiary) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Number input increment animation */
+@keyframes countUp {
+  from { opacity: 0.5; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.count-change {
+  animation: countUp 0.3s ease-out;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

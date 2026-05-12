@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# نظام محاسبة بسيط
 
-## Getting Started
+هذا مشروع Next.js لنظام محاسبة بسيط يتيح إدارة المعاملات المالية، عرض التقارير، ومتابعة الرصيد.
 
-First, run the development server:
+## الميزات
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- لوحة تحكم تعرض إجمالي الدخل، المصروفات، والرصيد
+- إضافة وحذف المعاملات
+- عرض قائمة بالمعاملات
+- تقارير حسب الفئات
+- تخزين البيانات محلياً باستخدام localStorage
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## الشاشات
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **اللوحة الرئيسية (/)**: ملخص عام وروابط للشاشات الأخرى
+- **المعاملات (/transactions)**: قائمة بجميع المعاملات مع إمكانية الحذف
+- **إضافة معاملة (/transactions/add)**: نموذج لإضافة معاملة جديدة
+- **التقارير (/reports)**: تقارير مفصلة حسب الفئات
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## الحقول
 
-## Learn More
+لكل معاملة:
 
-To learn more about Next.js, take a look at the following resources:
+- التاريخ
+- المبلغ
+- الوصف
+- الفئة
+- النوع (دخل أو مصروف)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## كيفية التشغيل
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. تأكد من تثبيت Node.js
+2. قم بتثبيت التبعيات: `npm install`
+3. شغل الخادم: `npm run dev`
+4. افتح المتصفح على `http://localhost:3000`
 
-## Deploy on Vercel
+## الاستخدام
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- ابدأ من اللوحة الرئيسية
+- أضف معاملات جديدة من خلال "إضافة معاملة"
+- عرض جميع المعاملات في صفحة المعاملات
+- تحقق من التقارير للحصول على ملخصات مفصلة
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## استكشاف الأخطاء
+
+- إذا لم تظهر البيانات، تأكد من أن المتصفح يدعم localStorage
+- لإعادة تعيين البيانات، امسح localStorage من أدوات المطور
+
+## التطوير
+
+الملفات الرئيسية:
+
+- `app/page.tsx`: اللوحة الرئيسية
+- `app/transactions/page.tsx`: صفحة المعاملات
+- `app/reports/page.tsx`: صفحة التقارير
+- `components/TransactionForm.tsx`: نموذج إضافة المعاملة
+- `components/TransactionList.tsx`: قائمة المعاملات
+- `lib/types.ts`: أنواع البيانات
+- `lib/storage.ts`: وظائف التخزين
